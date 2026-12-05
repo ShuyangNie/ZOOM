@@ -13,7 +13,8 @@ sys.path[:] = [
     if Path(entry or os.curdir).resolve() != repository_root
 ]
 api_spec = find_spec("zoom")
-if api_spec is None or Path(api_spec.origin).resolve().is_relative_to(repository_root):
+if (api_spec is None or api_spec.origin is None or
+        Path(api_spec.origin).resolve().is_relative_to(repository_root / "zoom")):
     raise RuntimeError("Install the reference API with: python docs/install_api.py")
 api_revision = (docs_root / "API_REVISION").read_text().strip()
 
