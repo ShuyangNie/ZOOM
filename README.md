@@ -1,5 +1,10 @@
 # ZOOM (Zoom from Macro to Micro)
 
+> This repository maintains the [ZOOM tutorial](https://zoom-tutorial.readthedocs.io/en/latest/).
+> Install the current analysis package and use the published-figure workflows from
+> [SpaTrek/ZOOM](https://github.com/SpaTrek/ZOOM). Historical code in this repository
+> is retained for reference; the tutorial's API pages use a pinned current package.
+
 ## Decoding molecular and cellular underpinnings of macroscopic spatial brain phenotypes with ZOOM
 ZOOM is a Python-based integrative framework for linking macroscopic and mesoscopic spatial brain phenotypes (SBPs) with microscopic molecular, cellular information.
 
@@ -7,7 +12,7 @@ ZOOM is a Python-based integrative framework for linking macroscopic and mesosco
 
 ![avatar](docs/demonstration.png)
 
-Code used to generate results of this study can be found [here](paper). The pseudocode for ZOOM's main framework is available [here](paper/pseudocode.pdf).
+Code for the published figures can be found [here](https://github.com/SpaTrek/ZOOM/tree/main/paper). The pseudocode for ZOOM's main framework is available [here](paper/pseudocode.pdf).
 
 ## Tutorial
 To get started with ZOOM, we recommend creating a dedicated conda environment to manage dependencies:
@@ -83,4 +88,24 @@ CPU times: user 6min 48s, sys: 43min 58s, total: 50min 47s, Wall time: 2min 43s
 Detailed guidance of ZOOM can be found [here](https://zoom-tutorial.readthedocs.io/en/latest/).
 
 ## Citation
-Our article has not been published yet.
+
+If you use ZOOM in your research, please cite the published article:
+
+Nie, S., An, D., Zhao, Q. et al. Decoding molecular and cellular underpinnings of
+macroscopic spatial brain phenotypes with ZOOM. *Nature Methods* (2026).
+[https://doi.org/10.1038/s41592-026-03348-8](https://doi.org/10.1038/s41592-026-03348-8).
+Published online 4 December 2026.
+
+```bibtex
+@article{Nie2026ZOOM,
+  author  = {Nie, Shuyang and An, Dadao and Zhao, Qikun and Zhou, Zhuchen
+             and Zhang, Ziyi and Zhu, Jinjin and Liu, Mengting and Zhang, Shuo
+             and Wang, Yifei and Chen, Zhong and Liao, Jie and Zheng, Yanrong},
+  title   = {Decoding molecular and cellular underpinnings of macroscopic spatial brain phenotypes with {ZOOM}},
+  journal = {Nature Methods},
+  year    = {2026},
+  month   = dec,
+  doi     = {10.1038/s41592-026-03348-8},
+  url     = {https://doi.org/10.1038/s41592-026-03348-8}
+}
+```
