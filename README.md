@@ -1,5 +1,10 @@
 # ZOOM (Zoom from Macro to Micro)
 
+For AI-assisted analysis, use the [ZOOM Agent Skill](https://github.com/SpaTrek/ZOOM/tree/main/skills/zoom-analysis)
+and the tutorial's [agent quick start](https://zoom-tutorial.readthedocs.io/en/latest/agent.html).
+The skill and executable helpers are maintained in the current analysis repository.
+See [AGENTS.md](AGENTS.md) for guidance when working on this documentation repository.
+
 > This repository maintains the [ZOOM tutorial](https://zoom-tutorial.readthedocs.io/en/latest/).
 > Install the current analysis package and use the published-figure workflows from
 > [SpaTrek/ZOOM](https://github.com/SpaTrek/ZOOM). Historical code in this repository
