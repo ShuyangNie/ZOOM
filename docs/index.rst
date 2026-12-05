@@ -21,6 +21,7 @@ Choose a starting point
 * **New users:** install ZOOM, then follow :ref:`quickstart` with prepared inputs.
 * **Python analyses:** follow :ref:`usage` for preparation, PLS and cell scoring.
 * **Command-line analyses:** use :ref:`cli_guide` to produce tables and a run record.
+* **AI-assisted analyses:** use :ref:`agent_guide` to provide a phenotype to an agent.
 * **Alternative spatial or AHBA methods:** see :ref:`modular_inputs`.
 * **Published figures:** use :ref:`paper_reproduction` and its validation records.
 
@@ -37,6 +38,7 @@ settings, including the 30-gene FG2 analysis.
    quickstart
    user_guide/inputs
    cli
+   agent
 
 .. toctree::
    :maxdepth: 2

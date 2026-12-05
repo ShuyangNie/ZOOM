@@ -1,5 +1,9 @@
 Current tutorial (5 December 2026)
 ==================================
+Add the ZOOM Agent Skill entry point, supported input routes, public-data
+acquisition guidance, example prompts and explicit analysis completion records.
+Keep executable skill resources in the canonical SpaTrek/ZOOM repository.
+
 Add a prepared-input FG2 quick start, input contracts, CLI examples, GSS cache
 reuse, result interpretation, troubleshooting and published-figure workflows.
 Retain 14 FG2 components and distinguish the tutorial's 35-gene negative-pole

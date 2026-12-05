@@ -119,8 +119,8 @@ No GSS, ranks or neighbors were recalculated. The repaired-path check took
 Current package and tutorial additions
 --------------------------------------
 
-The package suite now contains 53 tests, including modular spatial/AHBA inputs
-and the installed CLI. An anonymous GitHub archive was installed in an isolated
+Before the agent-skill addition, the package suite contained 53 tests, including
+modular spatial/AHBA inputs and the installed CLI. An anonymous GitHub archive was installed in an isolated
 Python 3.11 environment; all 53 tests and the four-backend example passed.
 The merged analysis commit ``adc9e15`` also passed CI on Python 3.9 and 3.11.
 
@@ -141,3 +141,16 @@ The tutorial now includes :ref:`quickstart`, :ref:`input_contract`,
 analysis API instead of this documentation repository's historical package.
 The paper's broader computational validation and unresolved provenance are
 recorded in its own linked reports.
+
+Agent workflow validation
+--------------------------
+
+The agent resources add nine offline download-integrity/cache tests and one
+synthetic execution of the documented Python recipe with component selection
+and both scoring directions. These checks do not require research downloads.
+The skill's FG2 Python recipe was also executed with 137 regions, 7,773 genes,
+512 cells, eight saved null maps, 14 fixed components, 35 negative-pole genes,
+one prediction repeat and 46 available CPUs. It completed in 19 seconds,
+preserved the input h5ad, reused GSS, and reproduced the corresponding bounded
+tutorial scores. This does not certify an arbitrary-image workflow or full
+reference acquisition from public downloads.
