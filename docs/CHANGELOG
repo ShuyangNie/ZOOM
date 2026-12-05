@@ -1,3 +1,24 @@
+Current tutorial (5 December 2026)
+==================================
+Add a prepared-input FG2 quick start, input contracts, CLI examples, GSS cache
+reuse, result interpretation, troubleshooting and published-figure workflows.
+Retain 14 FG2 components and distinguish the tutorial's 35-gene negative-pole
+example from the paper's archived settings. Update the published citation,
+remove the historical Q2 table as expected output, and isolate the optional
+PLS1 GSEA example from the VIP cell-scoring model. Build API pages from a pinned
+current analysis package while keeping this site's source in ShuyangNie/ZOOM.
+
+Package updates
+===============
+Fix group_bh boundaries, align tutorial-facing Python APIs, make file and R-script
+paths configurable, declare package dependencies, and add regression tests.
+Preserve the GSS cache across object reconstruction and h5ad saving/loading,
+and skip raw QC when GSS has already been computed.
+Add configurable spatial null models and AHBA preparation, published-figure
+workflows, and a ``zoom run`` command for PLS and single-cell scoring.
+Document CLI inputs, GSS reuse and the published article citation in the README.
+See :doc:`compatibility` for validation scope and inputs still required.
+
 0.0.1 (December 20, 2025)
 ==========================
 Initial release of ``zoom``, a Python-based integrative framework for linking macroscopic and mesoscopic spatial brain phenotypes (SBPs) with microscopic molecular, cellular information.

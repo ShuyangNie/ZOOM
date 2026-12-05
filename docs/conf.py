@@ -1,22 +1,26 @@
 import os
 import sys
+from pathlib import Path
+from importlib.util import find_spec
 import sphinx_rtd_theme
 
-sys.path.insert(0, os.path.abspath("."))
-sys.path.insert(0, os.path.abspath("../"))
-sys.path.insert(0, os.path.abspath("../../"))
-sys.path.insert(0, os.path.abspath("../zoom/"))
+# Import the installed, pinned analysis package rather than the historical
+# source retained in this separate documentation repository.
+docs_root = Path(__file__).resolve().parent
+repository_root = docs_root.parent
+sys.path[:] = [
+    entry for entry in sys.path
+    if Path(entry or os.curdir).resolve() != repository_root
+]
+api_spec = find_spec("zoom")
+if api_spec is None or Path(api_spec.origin).resolve().is_relative_to(repository_root):
+    raise RuntimeError("Install the reference API with: python docs/install_api.py")
+api_revision = (docs_root / "API_REVISION").read_text().strip()
 
 project = 'ZOOM'
-copyright = '2025, Shuyang Nie'
+copyright = '2025–2026, Shuyang Nie'
 author = 'Shuyang Nie'
 release = '0.0.1'
-
-# -- General configuration ---------------------------------------------------
-
-# Add any Sphinx extension module names here, as strings. They can be
-# extensions coming with Sphinx (named 'sphinx.ext.*') or your custom
-# ones.
 
 extensions = [
     'sphinx.ext.autodoc',
@@ -29,33 +33,25 @@ extensions = [
     'sphinxarg.ext'
 ]
 
-# Napoleon settings
-#napoleon_google_docstring = True
-#napoleon_numpy_docstring = True
-#napoleon_include_init_with_doc = False
-#napoleon_include_private_with_doc = False
-#napoleon_include_special_with_doc = True
-#napoleon_use_admonition_for_examples = False
-#napoleon_use_admonition_for_notes = False
-#napoleon_use_admonition_for_references = False
-#napoleon_use_ivar = False
-#napoleon_use_param = True
-#napoleon_use_rtype = True
-#napoleon_preprocess_types = True
-
-# Generate the API documentation when building
+# Generate API pages from the installed reference package.
 autosummary_generate = True
+autosummary_generate_overwrite = False
 autodoc_default_options = {'members': True, 'inherited-members': True}
-numpydoc_show_class_members = False
 autoclass_content = "class"
-# Add any paths that contain templates here, relative to this directory.
-templates_path = ['_templates']
-
 templates_path = ['_templates']
 exclude_patterns = ['_build', 'Thumbs.db', '.DS_Store']
 
 html_theme = 'sphinx_rtd_theme'
 html_logo = 'logo.png'
+html_baseurl = os.environ.get('READTHEDOCS_CANONICAL_URL', 'https://zoom-tutorial.readthedocs.io/en/latest/')
+html_context = {
+    'display_github': True,
+    'github_user': 'ShuyangNie',
+    'github_repo': 'ZOOM',
+    'github_version': 'main',
+    'conf_py_path': '/docs/',
+}
+rst_epilog = f"\n.. |api_revision| replace:: ``{api_revision}``\n"
 
 html_theme_options = {
     'collapse_navigation': False,
@@ -65,7 +61,7 @@ html_theme_options = {
     'titles_only': False
 }
 
-html_static_path = ['_static']
+html_static_path = []
 
 pygments_style = 'sphinx'
 

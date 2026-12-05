@@ -1,70 +1,101 @@
-Installation Guide
-==================
-
-.. note::
-   Since ``zoom`` involves the processing and integration of multiple modalities of data, a relatively 
-   large number of Python packages are involved. Installation via ``pip`` will only automatically include 
-   those packages essential for the core workflow of ``zoom``. Nevertheless, during development, we also 
-   prepared several functions for the preprocessing of spatial brain phenotypes (SBPs) and single-cell RNA 
-   sequencing (scRNA-seq) dataset, which necessitate the configuration of additional Python packages or 
-   the setup of an R environment.
-
-Installation requirements
--------------------------
-
-``zoom`` was developed and tested using Python 3.9. Backwards‑compatibility and forwards‑compatibility with 
-other Python 3 versions are expected but not guaranteed. All Python package version dependencies are handled 
-automatically if installing ``zoom`` via ``pip`` (as described below).
-
-- `Python 3 <https://www.python.org/>`_
-
-Python packages for data processing:
-
-- `numpy <http://numpy.org/>`_
-- `pandas <https://pandas.pydata.org/>`_
-- `nibabel <http://nipy.org/nibabel>`_
-- `scanpy <https://scanpy.readthedocs.io/en/stable/>`_
-- `sklearn <https://scikit-learn.org/stable/>`_
-- `scipy <https://scipy.org/>`_
-- `statsmodels <https://www.statsmodels.org/stable/index.html>`_
-
-Python packages for parallel computation:
-
-- `joblib <https://joblib.readthedocs.io/en/stable/>`_
-- `tqdm <https://tqdm.github.io/>`_
-
-Dependencies
-------------
-
-In addition to the Python packages listed above, we also prepared several functions for the preprocessing 
-of spatial brain phenotypes (SBPs) and single-cell RNA sequencing (scRNA-seq) dataset. If you hope to prepare 
-anatomically comprehensive Allen Human Brain Atlas (AHBA) gene expression profile optimized for cortical 
-samples, please install `abagen <https://abagen.readthedocs.io/en/stable/index.html>`_. Additionally, 
-if you hope to preprocess SBPs and implement spatial permutation test, please also install 
-`neuromaps <https://netneurolab.github.io/neuromaps/index.html>`_. We also provided python interface for 
-running `hdWCNA <https://smorabit.github.io/hdWGCNA/>`_, if needed, please set up appropriate R environment 
-following the guidance of `hdWCNA tutorial <https://smorabit.github.io/hdWGCNA/>`_.
-
 Installation
-------------
+============
 
-
-``zoom`` can be downloaded from `GitHub repository <https://github.com/SpaTrek/ZOOM>`_:
-
-.. code-block:: bash
-
-    $ conda create -n zoom_env python=3.9
-    $ conda activate zoom_env
-    $ cd ZOOM-main
-
-Install other requirements:
+Install the current analysis repository in a dedicated environment. Python 3.9
+and 3.11 are checked in continuous integration; Python 3.11 is used below.
 
 .. code-block:: bash
 
-    $ pip install -r requirements.txt
+   conda create -n zoom_env python=3.11
+   conda activate zoom_env
+   git clone https://github.com/SpaTrek/ZOOM.git
+   cd ZOOM
+   python -m pip install .
+   python -m pip check
+   zoom --help
 
-Install ``zoom``:
+``python -m zoom`` is equivalent to the installed ``zoom`` command. Use this
+form if another executable named ``zoom`` is already on your PATH. Install
+from ``SpaTrek/ZOOM``; this site's separate documentation repository retains
+historical code and is not the current package installation source.
+
+Installation includes the core Python dependencies, including abagen and
+neuromaps. Research data and atlas resources are downloaded separately.
+
+Optional spatial models
+------------------------
+
+From the analysis repository root:
 
 .. code-block:: bash
 
-    $ pip install .
+   python -m pip install '.[spatial]'
+   python -m pip install '.[eigenstrapping]'
+
+The ``spatial`` extra installs BrainSMASH and BrainSpace for Moran spectral
+randomization. The ``eigenstrapping`` extra installs the tested Eigenstrapping
+adapter dependencies. Spin tests and imported null maps need no extra.
+Install both with ``python -m pip install '.[spatial,eigenstrapping]'`` to run
+the complete `modular-input notebook
+<https://github.com/SpaTrek/ZOOM/blob/main/examples/modular_inputs.ipynb>`_.
+
+Eigenstrapping currently requires NumPy < 2 and SciPy < 1.14, together with
+compatible LaPy and netneurotools versions. These constraints are included in
+the extra. Keep this environment separate from software requiring newer
+versions of those dependencies.
+
+Jupyter and CPU allocation
+--------------------------
+
+To use this environment from Jupyter:
+
+.. code-block:: bash
+
+   python -m pip install ipykernel
+   python -m ipykernel install --user --name zoom_env --display-name "Python (ZOOM)"
+
+Select that kernel when opening a notebook. Confirm the imported package with
+``import zoom; print(zoom.__file__)`` if an older installation appears to be used.
+
+For Python analyses, limit nested BLAS threads before starting Python:
+
+.. code-block:: bash
+
+   export OPENBLAS_NUM_THREADS=1
+   export OMP_NUM_THREADS=1
+   export MKL_NUM_THREADS=1
+
+Parallel tasks then use the requested ``n_jobs``. Run scheduler jobs inside
+their allocated resources. ``zoom.nulls.available_cpus(-1)`` accounts for
+process affinity and ``SLURM_CPUS_PER_TASK``; the CLI uses this limit and bounds
+nested BLAS threads automatically. More workers also require sufficient memory.
+
+Updating and recording the version
+----------------------------------
+
+From the analysis checkout:
+
+.. code-block:: bash
+
+   git pull --ff-only
+   python -m pip install .
+   git rev-parse HEAD
+
+The development repository may contain changes under the same package version.
+Record the commit as well as package versions for a reproducible analysis.
+Use ``python -m pip install -e .`` when you intend imports to follow changes
+in your local checkout.
+
+Paper and R workflows
+---------------------
+
+Core PLS and cell scoring do not require R. The complete paper environment,
+figure inputs and analysis-specific R scripts are described in
+:ref:`paper_reproduction` and the analysis repository's ``paper/README.md``.
+
+The separate ``run_hdWGCNA_py`` launcher requires the external
+``Metacell.R``, ``run_hdWGCNA.R`` and ``ModulePreservation.R`` scripts, with
+their expected command-line arguments. Set ``script_dir=`` or
+``ZOOM_R_SCRIPTS`` and provide Rscript on PATH, or use ``rscript=``.
+Use ``R=None`` without environment modules. The paper's R scripts have their
+own entry points and are not drop-in replacements for this launcher.
